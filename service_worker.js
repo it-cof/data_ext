@@ -15,8 +15,12 @@ chrome.runtime.onInstalled.addListener(() => {
 
 chrome.contextMenus.onClicked.addListener((data, tab) => {
   // Store the last word in chrome.storage.session.
-  chrome.storage.session.set({ lastWord: data.selectionText });
+  chrome.storage.session.set({
+    lastWord: data.selectionText
+  });
 
   // Make sure the side panel is open.
-  chrome.sidePanel.open({ tabId: tab.id });
+  chrome.sidePanel.open({
+    tabId: tab.id
+  });
 });
