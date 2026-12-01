@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <!-- <meta http-equiv="X-UA-Compatible" content="IE=edge"> -->
+  <title>Get Information</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <h1>Get Information</h1>
+  <hr />
+  <div class="source-row">
+    <select id="source">
+      <option value="">-- Select OTA --</option>
+      <option value="agd">Agoda</option>
+      <option value="exp">Expedia</option>
+      <option value="trip">Trip</option>
+    </select>
+    <button id="btn-start" class="btn-start">Start</button>
+  </div>
+
+  <!-- Danh sách thông tin -->
+  <ul class="info-list" id="infoList">
+    <li class="empty-hint" id="emptyHint">No data. Select OTA and click Start button.</li>
+  </ul>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
