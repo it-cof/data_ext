@@ -9,11 +9,11 @@
         "64": "images/icon-64.png",
         "128": "images/icon-128.png"
     },
-    // "action": {
-    //     "default_popup": "popup/popup.html",
-    //     "default_icon": "images/icon-16.png",
-    //     "default_title": "Click to open panel"
-    // },
+    "action": {
+        "default_popup": "popup/popup.html",
+        "default_icon": "images/icon-16.png",
+        "default_title": "Click to open panel"
+    },
     "permissions": ["contextMenus", "activeTab", "sidePanel"],
     "host_permissions": [
         "https://mail.google.com/*"

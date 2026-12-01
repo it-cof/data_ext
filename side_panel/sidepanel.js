@@ -185,7 +185,7 @@ function fromAgd(textContent) {
   const netRate = netRateMatch
   ? Number(netRateMatch[1].replace(/,/g, ''))
   : null;
-  const ratePerNight = netRate/nights;
+  const ratePerNight = netRate/nights/numberOfRooms;
 
   // Special requests
   const specialRequests = getMatch(

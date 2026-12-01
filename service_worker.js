@@ -8,6 +8,9 @@ function setupContextMenu() {
 
 chrome.runtime.onInstalled.addListener(() => {
   setupContextMenu();
+  chrome.sidePanel.setPanelBehavior({
+    openPanelOnActionClick: true
+  });
 });
 
 chrome.contextMenus.onClicked.addListener((data, tab) => {
