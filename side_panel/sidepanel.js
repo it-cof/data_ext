@@ -128,10 +128,11 @@ function renderEmailData(data) {
       sampleData = fromAgd(data.body);
       break;
     case "exp":
+      console.log(data);
       sampleData = fromExp(data.body);
-      console.log(sampleData);
       break;
     case "trip":
+      sampleData = fromTrip(data.body);
       break;
     default:
       break;
@@ -243,13 +244,11 @@ function fromAgd(textContent) {
     }, {
       label: 'Net Rate',
       value: netRate !== null ?
-        `${netRate.toLocaleString('en-US')}` :
-        ''
+        `${netRate.toLocaleString('en-US')}` : ''
     }, {
       label: 'Rate per night',
       value: ratePerNight !== null ?
-        `${ratePerNight.toLocaleString('en-US')}` :
-        ''
+        `${ratePerNight.toLocaleString('en-US')}` : ''
     }, {
       label: 'Special Requests',
       value: specialRequests
@@ -284,7 +283,6 @@ function fromExp(textContent) {
   const checkIn = match?.[1] || '';
   const checkOut = match?.[2] || '';
   const nights = match?.[5] || '';
-  console.log(`night value: ${nights}`);
 
   const totalAmount = get(/Total Booking Amount:\s*([\d,]+)\s*VND/);
   const netRate = get(/Amount to Charge Expedia Group:\s*([\d,]+)\s*VND/);
@@ -330,13 +328,11 @@ function fromExp(textContent) {
     }, {
       label: 'Net Rate',
       value: netRateValue !== null ?
-        netRateValue.toLocaleString('en-US') :
-        ''
+        netRateValue.toLocaleString('en-US') : ''
     }, {
       label: 'Rate per night',
       value: ratePerNight !== null ?
-        ratePerNight.toLocaleString('en-US') :
-        ''
+        ratePerNight.toLocaleString('en-US') : ''
     }, {
       label: 'Special Requests',
       value: specialRequests.trim()
@@ -346,11 +342,100 @@ function fromExp(textContent) {
     }].filter(field =>
       field.value !== '' && field.value !== null
     )
-  }]
+  }];
 }
 
-function fromTrip() {
+function fromTrip(textContent) {
+  const text = textContent.replace(/\r/g, '');
 
+  const get = (regex, fallback = '') => {
+    const match = text.match(regex);
+    return match ? match[1].trim() : fallback;
+  };
+
+  const bookingId = get(/Reservation no\.\s*(\d+)/);
+
+  const guestName = get(/Guest Name:\s*\n([^\n]+)/);
+
+  const roomType = get(/Room Type:\s*([^|\n]+)/);
+
+  const numberOfRooms = get(/Room Type:[^\n]*?\|\s*(\d+)\s*room\(s\)/);
+
+  const checkIn = get(
+    /Staying period:\s*([A-Za-z]{3}\s+\d{1,2},\s+\d{4})/
+  );
+
+  const checkOut = get(
+    /Staying period:\s*[A-Za-z]{3}\s+\d{1,2},\s+\d{4}\s*-\s*([A-Za-z]{3}\s+\d{1,2},\s+\d{4})/
+  );
+
+  const nights = get(
+    /Staying period:[^\n]*?\|\s*(\d+)\s*night\(s\)/i
+  );
+
+  const netRate = get(/Your payout\s*VND([\d,.]+)/);
+
+  const specialRequests = get(
+    /Other requests:\s*\n\s*([^\n]+)/
+  );
+
+  const customerNotes = get(
+    /\n\d+\s*\n(This is a prepaid reservation[^\n]*)/
+  );
+
+  const nightsValue = nights ? Number(nights) : null;
+
+  const netRateValue = netRate ?
+    Number(netRate.replace(/,/g, '')) :
+    null;
+
+  const ratePerNight =
+    netRateValue !== null && nightsValue > 0 ?
+    netRateValue / nightsValue / numberOfRooms :
+    null;
+
+  return [{
+    id: 1,
+    title: 'Booking Information',
+    fields: [{
+      label: 'Booking ID',
+      value: `EXPEDIA ${bookingId}`
+    }, {
+      label: 'Guest Name',
+      value: guestName
+    }, {
+      label: 'Room Type',
+      value: roomType
+    }, {
+      label: 'Rooms',
+      value: numberOfRooms
+    }, {
+      label: 'Check-in',
+      value: checkIn
+    }, {
+      label: 'Check-out',
+      value: checkOut
+    }, {
+      label: 'Nights',
+      value: nights !== null ? `${nights} Nights` : ''
+    }, {
+      label: 'Net Rate',
+      value: netRateValue !== null ?
+        netRateValue.toLocaleString('en-US') : ''
+    }, {
+      label: 'Rate per night',
+      value: ratePerNight !== null ?
+        ratePerNight.toLocaleString('en-US') : ''
+    }, {
+      label: 'Special Requests',
+      value: specialRequests.trim()
+    }, {
+      label: 'Customer Notes',
+      value: customerNotes
+    }].filter(field =>
+      field.value !== '' && field.value !== null
+    )
+  }];
 }
 
 function parseDate(value) {
