@@ -122,13 +122,13 @@ async function startFetch() {
 
 function renderEmailData(data) {
   const src = document.getElementById('source').value;
+  console.log(data);
 
   switch (src) {
     case "agd":
       sampleData = fromAgd(data.body);
       break;
     case "exp":
-      console.log(data);
       sampleData = fromExp(data.body);
       break;
     case "trip":
@@ -339,6 +339,9 @@ function fromExp(textContent) {
     }, {
       label: 'Customer Notes',
       value: customerNotes
+    }, {
+      label: 'Notes',
+      value: 'CONG NO EXPEDIA'
     }].filter(field =>
       field.value !== '' && field.value !== null
     )
@@ -399,7 +402,7 @@ function fromTrip(textContent) {
     title: 'Booking Information',
     fields: [{
       label: 'Booking ID',
-      value: `EXPEDIA ${bookingId}`
+      value: `CTRIP ${bookingId}`
     }, {
       label: 'Guest Name',
       value: guestName
@@ -432,6 +435,9 @@ function fromTrip(textContent) {
     }, {
       label: 'Customer Notes',
       value: customerNotes
+    }, {
+      label: 'Notes',
+      value: 'CONG NO CTRIP'
     }].filter(field =>
       field.value !== '' && field.value !== null
     )
